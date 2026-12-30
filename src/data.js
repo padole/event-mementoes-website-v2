@@ -8,16 +8,17 @@ export const business = {
   instagramHandle: "@eventmementoesuk",
 };
 
+// `focus` is the part of the photo to keep in view when a phone crops it.
 export const slides = [
-  { src: "media/wedding-table.jpg", label: "Wedding in brown velvet and gold", alt: "Wedding tables in brown velvet with gold candle stands, crystal drops and white roses" },
-  { src: "media/princess-plate.jpg", label: "Princess party in pink", alt: "Pink party table with gold chargers, raspberry napkins and a white branch centrepiece" },
-  { src: "media/navy-gold.jpg", label: "Navy and gold table", alt: "Navy napkins in gold rings on gold chargers with tall gold candle holders" },
+  { src: "media/wedding-table.jpg", focus: "62% 50%", label: "Wedding in brown velvet and gold", alt: "Wedding tables in brown velvet with gold candle stands, crystal drops and a rose and lily centrepiece" },
+  { src: "media/princess-plate.jpg", focus: "50% 100%", label: "Princess party in pink", alt: "Pink party table with a napkin in a gold ring, gold-rimmed plates and a white branch centrepiece" },
+  { src: "media/velvet-gold.jpg", focus: "78% 0%", label: "Velvet cloth and gold stands", alt: "Brown velvet tablecloth with gold candle stands, a wine glass and fresh flowers" },
 ];
 
 export const occasions = [
-  { name: "Wedding", text: "Stage, backdrop, tables and lighting", src: "media/velvet-gold.jpg", alt: "Brown velvet tablecloth with gold candle stands" },
-  { name: "Baby shower", text: "Themed backdrop, balloons and tables", src: "media/baby-blue.jpg", alt: "Blue baby shower place setting on a gold charger" },
-  { name: "Kids' party", text: "Character tables and child-size chairs", src: "media/princess-tree.jpg", alt: "White branch centrepiece on a pink party table" },
+  { name: "Wedding", text: "Stage, backdrop, tables and lighting", src: "media/white-roses.jpg", alt: "White rose table runner with black plates and gold napkin rings" },
+  { name: "Baby shower", text: "Themed backdrop, balloons and tables", src: "media/baby-blue.jpg", alt: "Babygrow-shaped menu and royal blue napkin on a gold charger" },
+  { name: "Kids' party", text: "Character tables and child-size chairs", src: "media/football-party.jpg", alt: "White carved chair at a football-themed party table" },
   { name: "Birthday", text: "Sequin walls and light\u2011up numbers", src: "media/lets-celebrate.jpg", alt: "Let's Celebrate sign beside a sequin wall and dark drapes" },
 ];
 export const moreOccasions = ["Proposal", "Corporate event", "Planning and coordination"];

@@ -32,7 +32,7 @@ export default function Hero() {
       <div className="slides">
         {slides.map((s, i) => (
           <div key={s.src} className={`slide ${i === active ? "on" : ""}`} aria-hidden={i !== active} onClick={() => go(i)}>
-            <img src={s.src} alt={s.alt} fetchPriority={i ? "auto" : "high"} />
+            <img src={s.src} alt={s.alt} style={{ objectPosition: s.focus }} fetchPriority={i ? "auto" : "high"} />
           </div>
         ))}
       </div>
