@@ -6,7 +6,7 @@ const contacts = [
   { icon: "chat", label: "WhatsApp", value: "Send a message", href: whatsappLink("Hello Events Mementoes, I'd like to ask about an event."), external: true },
   { icon: "camera", label: "Instagram", value: business.instagramHandle, href: business.instagram, external: true },
 ];
-const explore = [["#occasions", "Occasions"], ["#hire", "Hire items"], ["#offer", "Package for 20"], ["#book", "Book your event"]];
+const explore = [["#occasions", "Occasions"], ["#hire", "Hire items"], ["#packages", "Packages"], ["#book", "Book your event"]];
 
 export default function Footer({ onChoose }) {
   return (

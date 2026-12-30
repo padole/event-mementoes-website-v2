@@ -81,6 +81,7 @@ nav a[aria-current] { color: #6a1ba3; }
 .naija a { display: inline-flex; align-items: center; min-height: 48px; margin-top: .75rem; font-weight: 700; text-underline-offset: 5px; }
 
 /* Hire */
+.hire.pad { padding-bottom: 2.25rem; }
 .hire p { margin-top: .75rem; color: var(--soft); }
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 1.4rem; padding: 4px; border-radius: 999px; background: #f3eef5; }
 .tabs button { min-height: 46px; border: 0; border-radius: 999px; background: none; font-weight: 650; }
@@ -91,10 +92,25 @@ nav a[aria-current] { color: #6a1ba3; }
 .stepper button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--pink); font-size: 1.3rem; font-weight: 600; line-height: 1; }
 .stepper .add { width: auto; padding: 0 1.2rem; border-radius: 999px; font-size: 1rem; font-weight: 700; }
 .stepper input { width: 46px; height: 44px; padding: 0; border: 0; background: none; text-align: center; font-weight: 700; }
-.basket { min-height: 54px; margin-top: 1.25rem; }
+.basket:not(:empty) { margin-top: 1.25rem; }
 .basket .btn { width: 100%; }
 
-/* Package */
+/* Flyers */
+.flyers { background: #3d0b33; color: var(--white); }
+.flyers-head p { margin-top: .75rem; color: #f3d3e4; }
+.flyer-row { display: grid; gap: 2.5rem; margin-top: 1.75rem; }
+.flyer-row figure { min-width: 0; }
+.flyer-row button { display: block; width: 100%; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: none; box-shadow: 0 18px 40px -12px #14000fcc; cursor: zoom-in; }
+.flyer-row img { width: 100%; height: auto; }
+.flyer-row .btn { width: 100%; margin-top: 1rem; background: #f5cf7d; }
+.flyers :focus-visible { outline-color: #f5cf7d; }
+.zoom { width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0; background: #1c0417f2; }
+.zoom .btn { position: fixed; top: calc(.75rem + env(safe-area-inset-top)); right: 1rem; z-index: 1; min-height: 48px; box-shadow: 0 4px 16px #0008; }
+.zoom-scroll { display: flex; width: 100%; height: 100%; overflow: auto; }
+.zoom img { flex: none; max-width: none; width: max(min(92vw, 800px), 600px); height: auto; margin: auto; }
+body:has(.zoom[open]) { overflow: hidden; }
+
+/* Package for 20 */
 .offer { background: var(--orange); }
 .price { margin: .4rem 0; font: 800 clamp(6rem, 35vw, 10rem)/.88 var(--display); letter-spacing: -.06em; }
 .offer ul { margin-block: 1.5rem 1rem; border-top: 2px solid var(--ink); }
@@ -172,6 +188,13 @@ footer :focus-visible { outline-color: #ffc04d; }
   .footer-contact a { font-size: 1.1rem; gap: .75rem; }
 }
 
+@media (min-width: 640px) {
+  .flyer-row { grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start; }
+  .flyer-row .kids { grid-row: 1 / span 2; }
+  .flyer-row .garden, .flyer-row .diy { grid-column: 2; }
+  .flyer-row .kids { grid-column: 1; }
+}
+
 /* Desktop */
 @media (min-width: 1000px) {
   :root { --tabbar: 0px; --gutter: max(2.5rem, (100vw - 1240px) / 2); }
@@ -207,8 +230,14 @@ footer :focus-visible { outline-color: #ffc04d; }
   .naija h2 { grid-row: span 2; }
   .naija p { margin: 0; align-self: end; }
   .naija a { align-self: start; }
+  .flyers-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+  .flyer-row { display: flex; gap: 1.5rem; margin-top: 2.5rem; }
+  .flyer-row figure { flex: var(--ratio) 1 0; } /* sharing width by shape gives all three the same height */
+  .flyer-row button { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .flyer-row button:hover { transform: translateY(-8px); }
   .hire, .offer, .book { display: grid; grid-template-columns: 1fr 1.15fr; gap: 5rem; align-items: start; }
-  .items { margin-top: 0; min-height: 462px; }
+  .hire.pad { padding-bottom: 3.5rem; }
+  .items { margin-top: 0; }
   .offer { align-items: center; }
   .card { margin-top: 0; padding: 2rem; }
   .choices { grid-template-columns: 1fr 1fr; }

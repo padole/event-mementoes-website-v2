@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import Hero from "./Hero.jsx";
 import Hire from "./Hire.jsx";
+import Packages from "./Packages.jsx";
 import Book from "./Book.jsx";
 import Footer from "./Footer.jsx";
 import Icon from "./Icons.jsx";
-import { business, moreOccasions, occasions, offer, offerIsLive, whatsappLink } from "./data.js";
+import { business, moreOccasions, occasions } from "./data.js";
 
-const tabs = [["occasions", "Occasions"], ["hire", "Hire"], ["offer", "Package"], ["book", "Book"]];
+const tabs = [["occasions", "Occasions"], ["hire", "Hire"], ["packages", "Packages"], ["book", "Book"]];
 
 function Logo() {
   return (
@@ -35,7 +36,6 @@ export default function App() {
   const [step, setStep] = useState(1);
   const [basket, setBasket] = useState({});
   const current = useCurrentSection();
-  const live = offerIsLive();
 
   const setQty = (item, qty) =>
     setBasket(({ [item]: _, ...rest }) => (qty > 0 ? { ...rest, [item]: qty } : rest));
@@ -81,27 +81,7 @@ export default function App() {
 
         <Hire basket={basket} setQty={setQty} />
 
-        <section className="offer pad" id="offer">
-          <div className="offer-head">
-            <h2>Party for 20, all set up</h2>
-            {live ? <p className="price">{offer.price}</p> : null}
-            <p>{live ? "November to December offer. Limited availability." : "Message us for the current price."}</p>
-          </div>
-          <div>
-            <ul>{offer.includes.map((i) => <li key={i}>{i}</li>)}</ul>
-            <p>{offer.optional}</p>
-            <a
-              className="btn dark"
-              target="_blank"
-              rel="noreferrer"
-              href={whatsappLink(live
-                ? `Hello Events Mementoes, I'd like to book the ${offer.price} package for 20 guests.`
-                : "Hello Events Mementoes, how much is the package for 20 guests?")}
-            >
-              {live ? "Book now" : "Ask for the price"}
-            </a>
-          </div>
-        </section>
+        <Packages />
 
         <Book {...{ occasion, setOccasion, step, setStep, basket, setQty }} />
       </main>

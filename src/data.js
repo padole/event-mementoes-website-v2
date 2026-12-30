@@ -29,6 +29,25 @@ export const hire = {
   Room: ["Backdrop", "Fabric drapes", "Uplighting", "Light-up numbers", "Walkway runner", "Bouncy castle"],
 };
 
+// Flyers shown whole in the Packages section. Files are in public/media/flyers.
+export const flyers = [
+  {
+    id: "garden", src: "media/flyers/garden-wedding.jpg", width: 1286, height: 1390, action: "Book a garden wedding",
+    alt: "Garden wedding 2027 planning proposal. Couple planning, wedding planning, bridal shower, proposal planning, venue and décor setup.",
+    message: "Hello Events Mementoes, I'd like to book a slot for a 2027 garden wedding.",
+  },
+  {
+    id: "kids", src: "media/flyers/kids-party.jpg", width: 998, height: 1487, action: "Book the kids' party",
+    alt: "Kids' intimate party setting package, £400 total for 10 to 15 kids. Sip and paint session for 10 kids, chairs and tables or throw pillows, candy floss made on the spot, mini backdrop design, throw pillows.",
+    message: "Hello Events Mementoes, I'd like to book the £400 kids' party package.",
+  },
+  {
+    id: "diy", src: "media/flyers/diy-table.jpg", width: 1261, height: 1335, action: "Get the DIY table set",
+    alt: "Special combo offer for the DIY gang, £20. Table covers, character plate, napkins, napkin rings, glass cups, centre piece, flowers and flower vases.",
+    message: "Hello Events Mementoes, I'd like the £20 DIY table setting combo.",
+  },
+];
+
 // The £300 price was advertised for November to December 2026. After `ends`,
 // the site keeps the package but asks people to message for the price.
 export const offer = {
